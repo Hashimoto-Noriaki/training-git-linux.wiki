@@ -642,8 +642,45 @@ if  [[ "${name}" == "Ichiro" && "${age}" -gt 20 ]];then
 fi
 ```
 
+```
+year=$( date "+%Y" )
+#2022
+year=2000
+# 4で割り切れて、100でわりきれない
+if (( "${year}" % 4 == 0 && "${year}" % 100 != 0 ));then
+        echo "うるう年"
+else
+        echo "うるう年ではない"
+fi
 
+$ ./if_and.sh Ichiro 25
+nameがIchiroかつ20より大きい
+うるう年ではない
+```
+```
+$ cat if_and.sh
+name="${1}"
+age="${2}"
 
+#if test "${name}" == "Ichiro" && test "${age}" -gt 20;then
+if  [[ "${name}" == "Ichiro" && "${age}" -gt 20 ]];then
+      echo "nameがIchiroかつ20より大きい"
+fi
+
+year=$( date "+%Y" )
+#2022
+year=2000
+# 400で割り切れて、100でわりきれない
+if (( "${year}" % 400 == 0 || "${year}" % 4 == 0 && "${year}" % 100 != 0 ));then
+        echo "うるう年"
+else
+        echo "うるう年ではない"
+fi
+
+$ ./if_and.sh Ichiro 25
+nameがIchiroかつ20より大きい
+うるう年
+```
 
 
 
